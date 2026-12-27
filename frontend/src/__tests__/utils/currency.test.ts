@@ -48,8 +48,8 @@ describe('getCurrencySymbol', () => {
     expect(getCurrencySymbol('DOP')).toBe('RD$');
   });
 
-  it('returns د.إ for AED', () => {
-    expect(getCurrencySymbol('AED')).toBe('د.إ');
+  it('returns U+20C3 for AED', () => {
+    expect(getCurrencySymbol('AED')).toBe('\u20C3');
   });
 
   it('returns the code itself for unknown currencies', () => {
@@ -96,9 +96,9 @@ describe('SUPPORTED_CURRENCIES', () => {
     expect(getCurrencySymbol('sar')).toBe('\u20C1');
   });
 
-  it('contains AED with the UAE dirham symbol', () => {
-    expect(SUPPORTED_CURRENCIES.find((c) => c.code === 'AED')).toEqual({ code: 'AED', label: 'AED (د.إ)' });
-    expect(getCurrencySymbol('aed')).toBe('د.إ');
+  it('contains AED with the UAE dirham sign and its code', () => {
+    expect(SUPPORTED_CURRENCIES.find((c) => c.code === 'AED')).toEqual({ code: 'AED', label: 'AED (\u20C3)' });
+    expect(getCurrencySymbol('aed')).toBe('\u20C3');
   });
 
   it('has 36 entries', () => {
@@ -119,5 +119,21 @@ describe('riyal sign font (#3845)', () => {
 
   it('is cached for offline use', () => {
     expect(read('public/sw.js')).toContain("'/fonts/riyal-sign.woff'");
+  });
+});
+
+describe('dirham sign font', () => {
+  // Most system fonts have no U+20C3 yet; the app ships the glyph itself.
+  const read = (rel: string) => readFileSync(resolve(__dirname, '../../..', rel), 'utf8');
+
+  it('is served under Inter for U+20C3 only', () => {
+    const css = read('src/index.css');
+    expect(css).toMatch(/src: url\('\/fonts\/dirham-sign\.woff'\) format\('woff'\);\s*unicode-range: U\+20C3;/);
+    expect(existsSync(resolve(__dirname, '../../../public/fonts/dirham-sign.woff'))).toBe(true);
+    expect(existsSync(resolve(__dirname, '../../../public/fonts/LICENSE-dirham.txt'))).toBe(true);
+  });
+
+  it('is cached for offline use', () => {
+    expect(read('public/sw.js')).toContain("'/fonts/dirham-sign.woff'");
   });
 });

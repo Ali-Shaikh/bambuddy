@@ -34,6 +34,18 @@
   src: url('/fonts/riyal-sign.woff') format('woff');
   unicode-range: U+20C1;
 }
+/* The UAE dirham sign U+20C3, new in Unicode 18 and missing from Inter and
+   most system fonts: one glyph from dirham v1.5.3 (MIT,
+   public/fonts/LICENSE-dirham.txt), under Inter's name so every font stack
+   that starts with Inter finds it. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/dirham-sign.woff') format('woff');
+  unicode-range: U+20C3;
+}
 
 /* Enable class-based dark mode for Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));

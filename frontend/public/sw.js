@@ -20,6 +20,8 @@ const STATIC_ASSETS = [
   '/fonts/inter-latin-ext.woff2',
   // The Saudi riyal sign (#3845).
   '/fonts/riyal-sign.woff',
+  // The UAE dirham sign (U+20C3).
+  '/fonts/dirham-sign.woff',
 ];
 
 // <name>-<8-char hash>.<ext> directly under /assets/, as Vite emits them.
